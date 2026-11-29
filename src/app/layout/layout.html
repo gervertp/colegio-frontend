@@ -1,0 +1,57 @@
+<div class="app-layout" [class.menu-compacto]="menuCompacto()">
+  <aside class="sidebar" id="menu-lateral">
+    <div class="brand">
+      <i class="bi bi-mortarboard-fill" aria-hidden="true"></i>
+      <strong>Colegio</strong>
+    </div>
+    <nav class="sidebar-nav" aria-label="Navegación principal">
+      @for (item of menu(); track item.ruta) {
+        <a
+          [routerLink]="item.ruta"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: !!item.exacta }"
+          class="sidebar-link"
+          [attr.aria-label]="item.texto"
+          [title]="item.texto"
+        >
+          <i class="bi {{ item.icono }}" aria-hidden="true"></i>
+          <span>{{ item.texto }}</span>
+        </a>
+      }
+    </nav>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbar-start">
+        <button
+          type="button"
+          class="menu-toggle"
+          (click)="alternarMenu()"
+          aria-controls="menu-lateral"
+          [attr.aria-expanded]="!menuCompacto()"
+          [attr.aria-label]="menuCompacto() ? 'Ampliar menú' : 'Reducir menú'"
+        >
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+        <span class="breadcrumb-label">
+          Colegio <i class="bi bi-chevron-right" aria-hidden="true"></i> <strong>{{ titulo() }}</strong>
+        </span>
+      </div>
+      @if (sesion(); as actual) {
+        <div class="topbar-user">
+          <div>
+            <strong>{{ actual.nombre }} {{ actual.apellido }}</strong>
+            <small>{{ rolTexto() }}</small>
+          </div>
+          <button type="button" class="btn btn-outline-secondary btn-sm" (click)="cerrarSesion()">
+            <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+            Salir
+          </button>
+        </div>
+      }
+    </header>
+    <main id="contenido">
+      <router-outlet />
+    </main>
+  </div>
+</div>

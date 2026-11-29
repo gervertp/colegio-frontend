@@ -1,0 +1,105 @@
+<section class="pagina">
+  <header class="page-heading">
+    <div>
+      <h1>{{ seccionActual() ? seccionActual()?.nombreSeccion : 'Asignaciones' }}</h1>
+      @if (seccionActual(); as seccion) {
+        <p class="ayuda">{{ nivelTexto(seccion.nivel) }} · {{ seccion.periodoAcademico }}</p>
+      }
+    </div>
+    @if (seccionActual()) {
+      <div class="actions">
+        <button type="button" class="btn btn-outline-secondary" (click)="volver()">Volver</button>
+        <button type="button" class="btn btn-primary" (click)="abrirNuevo()"><i class="bi bi-plus-lg"></i> Registrar asignación</button>
+      </div>
+    }
+  </header>
+  @if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+  <div class="input-group table-search">
+    <span class="input-group-text"><i class="bi bi-search"></i></span>
+    <input type="search" class="form-control" [value]="busqueda()" (input)="buscar($event)" [placeholder]="seccionActual() ? 'Docente o curso' : 'Sección o periodo'" [attr.aria-label]="seccionActual() ? 'Buscar asignaciones' : 'Buscar secciones'" />
+  </div>
+  @if (cargando()) {
+    <p class="ayuda">Cargando…</p>
+  } @else if (!seccionActual()) {
+    @if (grupos().length === 0) {
+      <section class="panel"><p class="empty-state">No hay secciones para mostrar.</p></section>
+    }
+    @for (grupo of grupos(); track grupo.nivel) {
+      <h2 class="h5 mt-2">{{ grupo.titulo }}</h2>
+      <div class="curso-grid">
+        @for (seccion of grupo.secciones; track seccion.idSeccion) {
+          <article class="curso-card">
+            <h2>{{ seccion.nombreSeccion }}</h2>
+            <p class="curso-linea"><i class="bi bi-calendar3"></i> Periodo {{ seccion.periodoAcademico }}</p>
+            <p class="curso-linea"><i class="bi bi-person-workspace"></i> {{ cantidad(seccion.idSeccion) }} asignaciones</p>
+            <button type="button" class="btn btn-primary" (click)="elegir(seccion.idSeccion)">Ver asignaciones</button>
+          </article>
+        }
+      </div>
+    }
+  } @else {
+    <section class="panel">
+      <div class="table-responsive">
+        <table class="table table-striped align-middle mb-0">
+          <thead><tr><th>Código</th><th>Docente</th><th>DNI</th><th>Curso</th><th>Fecha</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            @for (item of deLaSeccion() | paginar: paginaVisible() : porPagina; track item.idAsignacion) {
+              <tr>
+                <td>{{ item.codigo }}</td>
+                <td>{{ item.apellido }}, {{ item.nombre }}</td>
+                <td>{{ item.dni }}</td>
+                <td>{{ item.nombreCurso }}</td>
+                <td>{{ fecha(item.fechaAsignacion) }}</td>
+                <td><span [class]="item.estado ? 'estado-on' : 'estado-off'">{{ item.estado ? 'Activa' : 'Inactiva' }}</span></td>
+                <td>
+                  <div class="actions">
+                    @if (item.estado) {
+                      <button type="button" class="btn btn-danger" (click)="baja(item)"><i class="bi bi-slash-circle"></i></button>
+                    } @else {
+                      <button type="button" class="btn btn-primary" (click)="reactivar(item)"><i class="bi bi-arrow-counterclockwise"></i></button>
+                    }
+                  </div>
+                </td>
+              </tr>
+            } @empty { <tr><td colspan="7" class="empty-state">Esta sección todavía no tiene docentes asignados.</td></tr> }
+          </tbody>
+        </table>
+      </div>
+      <div class="table-footer"><app-paginacion [total]="deLaSeccion().length" [porPagina]="porPagina" [pagina]="paginaVisible()" (paginaChange)="pagina.set($event)" /></div>
+    </section>
+  }
+</section>
+<dialog #dialogo class="registro-dialog">
+  <form class="modal-content border-0" [formGroup]="form" (ngSubmit)="guardar()">
+    <div class="modal-header">
+      <h2 class="modal-title fs-5">Registrar asignación</h2>
+      <button type="button" class="btn-close" (click)="cerrar()" aria-label="Cerrar"></button>
+    </div>
+    <div class="modal-body">
+      @if (errorForm()) { <div class="alert alert-danger">{{ errorForm() }}</div> }
+      <div class="mb-3">
+        <label class="form-label" for="docente">Docente activo</label>
+        <select id="docente" class="form-select" formControlName="idDocente">
+          <option [ngValue]="null">Selecciona</option>
+          @for (docente of docentesActivos(); track docente.idDocente) {
+            <option [ngValue]="docente.idDocente">{{ docente.codigo }} · {{ docente.apellido }}, {{ docente.nombre }}</option>
+          }
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="curso">Curso activo</label>
+        <select id="curso" class="form-select" formControlName="idCurso">
+          <option [ngValue]="null">Selecciona</option>
+          @for (curso of cursosDeLaSeccion(); track curso.idCurso) {
+            <option [ngValue]="curso.idCurso">{{ curso.nombre }}</option>
+          }
+        </select>
+        <div class="ayuda">Un curso puede tener varios docentes. El mismo par no se repite.</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline-secondary" (click)="cerrar()">Cancelar</button>
+      <button type="submit" class="btn btn-primary" [disabled]="guardando()">Guardar</button>
+    </div>
+  </form>
+</dialog>

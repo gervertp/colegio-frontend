@@ -1,0 +1,71 @@
+<section class="pagina">
+  <header class="page-heading">
+    <h1>Secciones</h1>
+    <button type="button" class="btn btn-primary" (click)="abrirNuevo()"><i class="bi bi-plus-lg"></i> Registrar nuevo</button>
+  </header>
+  @if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+  <div class="input-group table-search">
+    <span class="input-group-text"><i class="bi bi-search"></i></span>
+    <input type="search" class="form-control" [value]="busqueda()" (input)="buscar($event)" placeholder="Sección, nivel o periodo" aria-label="Buscar secciones" />
+  </div>
+  @if (cargando()) {
+    <p class="ayuda">Cargando…</p>
+  } @else if (grupos().length === 0) {
+    <section class="panel"><p class="empty-state">No hay secciones para mostrar.</p></section>
+  } @else {
+    @for (grupo of grupos(); track grupo.nivel) {
+      <h2 class="h5 mt-2">{{ grupo.titulo }}</h2>
+      <section class="panel">
+        <div class="table-responsive">
+          <table class="table table-striped align-middle mb-0">
+            <thead><tr><th>Sección</th><th>Periodo</th><th>Capacidad</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody>
+              @for (seccion of grupo.secciones; track seccion.idSeccion) {
+                <tr>
+                  <td>{{ seccion.nombreSeccion }}</td>
+                  <td>{{ seccion.periodoAcademico }}</td>
+                  <td>{{ seccion.capacidadMaxima }}</td>
+                  <td><span [class]="seccion.estado ? 'estado-on' : 'estado-off'">{{ seccion.estado ? 'Activa' : 'Inactiva' }}</span></td>
+                  <td>
+                    <div class="actions">
+                      <button type="button" class="btn btn-warning" (click)="abrirEdicion(seccion)"><i class="bi bi-pencil-square"></i></button>
+                      @if (seccion.estado) { <button type="button" class="btn btn-danger" (click)="baja(seccion)"><i class="bi bi-slash-circle"></i></button> }
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    }
+  }
+</section>
+<dialog #dialogo class="registro-dialog">
+  <form class="modal-content border-0" [formGroup]="form" (ngSubmit)="guardar()">
+    <div class="modal-header">
+      <h2 class="modal-title fs-5">{{ editando() ? 'Editar sección' : 'Registrar sección' }}</h2>
+      <button type="button" class="btn-close" (click)="cerrar()" aria-label="Cerrar"></button>
+    </div>
+    <div class="modal-body">
+      @if (errorForm()) { <div class="alert alert-danger">{{ errorForm() }}</div> }
+      <div class="mb-3">
+        <label class="form-label" for="nivel">Nivel</label>
+        <select id="nivel" class="form-select" formControlName="nivel">
+          <option value="PRIMARIA">Primaria</option>
+          <option value="SECUNDARIA">Secundaria</option>
+        </select>
+      </div>
+      <div class="mb-3"><label class="form-label" for="nombre">Nombre</label><input id="nombre" class="form-control" formControlName="nombreSeccion" maxlength="50" placeholder="1.° A" /></div>
+      <div class="mb-3"><label class="form-label" for="periodo">Periodo académico</label><input id="periodo" class="form-control" formControlName="periodoAcademico" maxlength="20" placeholder="2026-I" /></div>
+      <div class="mb-3"><label class="form-label" for="cupo">Capacidad máxima</label><input id="cupo" type="number" min="1" class="form-control" formControlName="capacidadMaxima" /></div>
+      @if (editando()) {
+        <div class="form-check"><input id="estado" class="form-check-input" type="checkbox" formControlName="estado" /><label class="form-check-label" for="estado">Sección activa</label></div>
+      }
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline-secondary" (click)="cerrar()">Cancelar</button>
+      <button type="submit" class="btn btn-primary" [disabled]="guardando()">Guardar</button>
+    </div>
+  </form>
+</dialog>

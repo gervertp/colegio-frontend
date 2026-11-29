@@ -1,0 +1,12 @@
+<section class="pagina">
+  <header class="page-heading"><h1>Panel del administrador</h1></header>
+  @if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+  <div class="tarjetas">
+    @for (tarjeta of tarjetas(); track tarjeta.ruta) {
+      <a class="tarjeta" [routerLink]="tarjeta.ruta">
+        <i class="bi {{ tarjeta.icono }}" aria-hidden="true"></i>
+        <div><strong>{{ tarjeta.total }}</strong><span>{{ tarjeta.titulo }}</span></div>
+      </a>
+    }
+  </div>
+</section>

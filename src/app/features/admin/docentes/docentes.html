@@ -1,0 +1,88 @@
+<section class="pagina">
+  <header class="page-heading">
+    <h1>Docentes</h1>
+    <button type="button" class="btn btn-primary" (click)="abrirNuevo()"><i class="bi bi-plus-lg"></i> Registrar nuevo</button>
+  </header>
+  @if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+  <div class="input-group table-search">
+    <span class="input-group-text"><i class="bi bi-search"></i></span>
+    <input type="search" class="form-control" [value]="busqueda()" (input)="buscar($event)" placeholder="Nombre, código, DNI o correo" aria-label="Buscar docentes" />
+  </div>
+  <section class="panel">
+    <div class="table-responsive">
+      <table class="table table-striped align-middle mb-0">
+        <thead><tr><th>Código</th><th>Docente</th><th>DNI</th><th>Correo</th><th>Especialidad</th><th>Grado</th><th>Teléfono</th><th>Estado</th><th>Acciones</th></tr></thead>
+        <tbody>
+          @if (cargando()) { <tr><td colspan="9" class="empty-state">Cargando…</td></tr> }
+          @else {
+            @for (docente of filtrados() | paginar: paginaVisible() : porPagina; track docente.idDocente) {
+              <tr>
+                <td>{{ docente.codigo }}</td>
+                <td>{{ docente.apellido }}, {{ docente.nombre }}</td>
+                <td>{{ docente.dni }}</td>
+                <td>{{ docente.email }}</td>
+                <td>{{ docente.especialidad || '—' }}</td>
+                <td>{{ docente.gradoAcademico || '—' }}</td>
+                <td>{{ docente.telefono || '—' }}</td>
+                <td><span [class]="docente.estado ? 'estado-on' : 'estado-off'">{{ docente.estado ? 'Activo' : 'Inactivo' }}</span></td>
+                <td>
+                  <div class="actions">
+                    <button type="button" class="btn btn-warning" (click)="abrirEdicion(docente)"><i class="bi bi-pencil-square"></i></button>
+                    @if (docente.estado) { <button type="button" class="btn btn-danger" (click)="baja(docente)"><i class="bi bi-person-dash"></i></button> }
+                  </div>
+                </td>
+              </tr>
+            } @empty { <tr><td colspan="9" class="empty-state">No hay docentes para mostrar.</td></tr> }
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="table-footer"><app-paginacion [total]="filtrados().length" [porPagina]="porPagina" [pagina]="paginaVisible()" (paginaChange)="pagina.set($event)" /></div>
+  </section>
+</section>
+<dialog #dialogo class="registro-dialog">
+  <form class="modal-content border-0" [formGroup]="form" (ngSubmit)="guardar()" (keydown.escape)="guardando() && $event.preventDefault()" novalidate>
+    <div class="modal-header">
+      <h2 class="modal-title fs-5">{{ editando() ? 'Editar docente' : 'Registrar docente' }}</h2>
+      <button type="button" class="btn-close" [disabled]="guardando()" (click)="cerrar()" aria-label="Cerrar"></button>
+    </div>
+    <fieldset class="modal-body border-0 m-0" [disabled]="guardando()">
+      @if (errorForm()) { <div class="alert alert-danger">{{ errorForm() }}</div> }
+      @if (editando(); as docente) {
+        <div class="mb-3">
+          <label class="form-label" for="codigo">Código</label>
+          <input id="codigo" class="form-control" [value]="docente.codigo" readonly />
+        </div>
+      }
+      @if (!editando() && disponibles().length) {
+        <div class="form-check mb-3">
+          <input id="vincular-cuenta" class="form-check-input" type="checkbox" [checked]="vincular()" (change)="cambiarVinculo($event)" />
+          <label class="form-check-label" for="vincular-cuenta">Completar una cuenta existente sin ficha</label>
+        </div>
+      }
+      @if (vincular() && !editando()) {
+        <div class="mb-3">
+          <label class="form-label" for="usuario">Cuenta de docente</label>
+          <select id="usuario" class="form-select" formControlName="idUsuario">
+            <option [ngValue]="null">Selecciona una cuenta</option>
+            @for (usuario of disponibles(); track usuario.idUsuario) {
+              <option [ngValue]="usuario.idUsuario">{{ usuario.apellido }}, {{ usuario.nombre }} · {{ usuario.dni }} · {{ usuario.email }}</option>
+            }
+          </select>
+          @if (form.controls.idUsuario.invalid && form.controls.idUsuario.touched) { <div class="form-error">Selecciona una cuenta.</div> }
+          <div class="ayuda">Se conservarán su correo y contraseña actuales.</div>
+        </div>
+      } @else {
+        <app-cuenta-form [grupo]="form.controls.usuario" [editando]="!!editando()" />
+      }
+      <h3 class="fs-6 fw-semibold">Datos del docente</h3>
+      <div class="mb-3"><label class="form-label" for="especialidad">Especialidad</label><input id="especialidad" class="form-control" formControlName="especialidad" maxlength="150" /></div>
+      <div class="mb-3"><label class="form-label" for="grado">Grado académico</label><input id="grado" class="form-control" formControlName="gradoAcademico" maxlength="100" /></div>
+      <div class="mb-3"><label class="form-label" for="telefono">Teléfono</label><input id="telefono" class="form-control" formControlName="telefono" maxlength="20" /></div>
+    </fieldset>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline-secondary" [disabled]="guardando()" (click)="cerrar()">Cancelar</button>
+      <button type="submit" class="btn btn-primary" [disabled]="guardando()">{{ guardando() ? 'Guardando…' : 'Guardar' }}</button>
+    </div>
+  </form>
+</dialog>

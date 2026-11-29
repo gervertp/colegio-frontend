@@ -1,0 +1,20 @@
+<section class="pagina">
+  <header class="page-heading">
+    <h1>Detalle del curso</h1>
+    <a class="btn btn-outline-secondary" routerLink="/admin/cursos">Volver</a>
+  </header>
+  @if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+  @if (curso(); as actual) {
+    <article class="panel">
+      <dl class="ficha">
+        <dt>Nombre</dt><dd>{{ actual.nombre }}</dd>
+        <dt>Docente</dt><dd>{{ actual.nombresDocentes || 'Por asignar' }}</dd>
+        <dt>Descripción</dt><dd>{{ actual.descripcion || '—' }}</dd>
+        <dt>Sección</dt><dd>{{ actual.nombreSeccion }}</dd>
+        <dt>Periodo</dt><dd>{{ actual.periodoAcademico }}</dd>
+        <dt>Estado</dt><dd><span [class]="actual.estado ? 'estado-on' : 'estado-off'">{{ actual.estado ? 'Activo' : 'Inactivo' }}</span></dd>
+        <dt>Creación</dt><dd>{{ fecha(actual.fechaCreacion) }}</dd>
+      </dl>
+    </article>
+  }
+</section>

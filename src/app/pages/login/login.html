@@ -1,0 +1,30 @@
+<section class="login-page">
+  <form class="login-card" [formGroup]="form" (ngSubmit)="ingresar()" novalidate>
+    <div class="login-brand">
+      <i class="bi bi-mortarboard-fill" aria-hidden="true"></i>
+      <strong>Colegio</strong>
+    </div>
+    <h1>Ingresar</h1>
+    <p class="login-help">Usa el correo y la contraseña de tu cuenta.</p>
+    @if (error()) {
+      <div class="alert alert-danger" role="alert">{{ error() }}</div>
+    }
+    <div class="mb-3">
+      <label for="email" class="form-label">Correo</label>
+      <input id="email" type="email" class="form-control" formControlName="email" autocomplete="username" />
+      @if (form.controls.email.invalid && form.controls.email.touched) {
+        <div class="form-error">Ingresa un correo válido.</div>
+      }
+    </div>
+    <div class="mb-4">
+      <label for="password" class="form-label">Contraseña</label>
+      <input id="password" type="password" class="form-control" formControlName="password" autocomplete="current-password" />
+      @if (form.controls.password.invalid && form.controls.password.touched) {
+        <div class="form-error">Ingresa la contraseña.</div>
+      }
+    </div>
+    <button type="submit" class="btn btn-primary w-100" [disabled]="enviando()">
+      {{ enviando() ? 'Ingresando…' : 'Ingresar' }}
+    </button>
+  </form>
+</section>
