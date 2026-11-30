@@ -2,7 +2,7 @@
 
 SPA de gestión académica con Angular 22, componentes standalone, TypeScript, Bootstrap 5.3 y RxJS. Consume la API REST del backend, distribuido en un repositorio independiente.
 
-La guía de instalación, los archivos SQL y los accesos de los tres roles se entregan por WhatsApp en `entrega-whatsapp.zip`. Sigue el archivo `INSTALACION.txt` incluido en ese paquete.
+La guía de instalación, el SQL de instalación y los accesos de los tres roles se entregan por WhatsApp en `entrega-whatsapp.zip`. Sigue el archivo `INSTALACION.txt` incluido en ese paquete.
 
 ## Requisitos
 
