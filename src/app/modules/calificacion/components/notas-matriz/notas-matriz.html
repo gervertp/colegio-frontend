@@ -1,0 +1,50 @@
+<section class="panel">
+<div class="table-responsive">
+  <table class="table table-striped align-middle mb-0">
+    <thead>
+      <tr>
+        <th>Alumno</th>
+        @for (i of columnas; track i) { <th>Calificación {{ i + 1 }} <span class="peso-th">· {{ pesos[i] }}%</span></th> }
+        <th>Promedio final <span class="peso-th">(ponderado)</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      @if (cargando()) { <tr><td colspan="5" class="empty-state">Cargando…</td></tr> }
+      @else {
+        @for (fila of filas() | paginar: pagina() : porPagina(); track fila.alumno.idAlumno) {
+          <tr>
+            <td>
+              <div>{{ fila.alumno.apellido }}, {{ fila.alumno.nombre }}</div>
+              <div class="ayuda">{{ fila.alumno.codigo }} · DNI {{ fila.alumno.dni }}</div>
+            </td>
+            @for (i of columnas; track i) {
+              @let nota = fila.notas[i];
+              <td>
+                @if (nota) {
+                  <div class="nota-celda">
+                    <span class="nota-valor" [appResaltarNota]="nota.calificacion">{{ nota.calificacion | number: '1.2-2' }}</span>
+                    <small class="ayuda">{{ nota.nombreEvaluacion }} · {{ nota.ponderacion }}%</small>
+                    <span class="nota-mini">
+                      <button type="button" class="btn-link-mini" (click)="editar.emit(nota)" title="Editar"><i class="bi bi-pencil-square"></i></button>
+                      <button type="button" class="btn-link-mini peligro" (click)="eliminar.emit(nota)" title="Eliminar"><i class="bi bi-trash"></i></button>
+                    </span>
+                  </div>
+                } @else if (i === fila.notas.length) {
+                  <button type="button" appBoton="agregar" class="btn-sm" (click)="agregar.emit(fila.alumno.idAlumno)"><i class="bi bi-plus-lg"></i> Agregar</button>
+                } @else {
+                  <span class="ayuda">—</span>
+                }
+              </td>
+            }
+            <td>
+              @if (fila.promedio !== null) { <span class="fw-semibold" [appResaltarNota]="fila.promedio">{{ fila.promedio | resultadoNota }}</span> }
+              @else { <span class="ayuda">Pendiente · {{ fila.notas.length }} de 3</span> }
+            </td>
+          </tr>
+        } @empty { <tr><td colspan="5" class="empty-state">No hay alumnos matriculados en este curso.</td></tr> }
+      }
+    </tbody>
+  </table>
+</div>
+<div class="table-footer"><app-paginacion [total]="filas().length" [porPagina]="porPagina()" [pagina]="pagina()" (paginaChange)="paginaChange.emit($event)" /></div>
+</section>

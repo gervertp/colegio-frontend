@@ -1,0 +1,9 @@
+<section class="pagina">
+  <app-encabezado titulo="Panel del administrador" />
+  <app-alerta [mensaje]="error()" />
+  <div class="tarjetas">
+    @for (tarjeta of tarjetas(); track tarjeta.ruta) {
+      <app-tarjeta-resumen [icono]="tarjeta.icono" [total]="tarjeta.total" [titulo]="tarjeta.titulo" [ruta]="tarjeta.ruta" />
+    }
+  </div>
+</section>

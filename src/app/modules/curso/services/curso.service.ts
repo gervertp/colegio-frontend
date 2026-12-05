@@ -1,9 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { CursoCrear, CursoEditar } from '../dto/curso.dto';
+import { CursoCrear, CursoEditar, Curso } from '../models/curso.model';
 import { environment } from '../../../../environments/environment';
-import { Curso } from '../models/curso.model';
 
 @Injectable({ providedIn: 'root' })
 export class CursoService {

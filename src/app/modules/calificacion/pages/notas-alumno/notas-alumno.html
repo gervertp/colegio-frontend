@@ -1,0 +1,37 @@
+<section class="pagina">
+  <app-encabezado [titulo]="cursoActual() ? cursoActual()?.nombre : 'Mis notas'" [subtitulo]="cursoActual() ? cursoActual()!.nombreSeccion + ' · ' + cursoActual()!.periodoAcademico + ' · ' + (cursoActual()!.nombresDocentes || 'Por asignar') : ''">
+    @if (cursoActual()) {
+    <a appBoton="secundario" [routerLink]="rutas.alumno.cursos">Volver a mis cursos</a>
+    }
+  </app-encabezado>
+  <app-alerta [mensaje]="error()" />
+  @if (!cursoActual()) {
+    <p class="ayuda mb-3">Todas tus calificaciones, agrupadas por curso.</p>
+    @for (curso of cursos(); track curso.idCurso) {
+      <section class="panel mb-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2" style="padding: 16px 22px">
+          <div>
+            <h2 class="h5 mb-0">{{ curso.nombre }}</h2>
+            <span class="ayuda">{{ curso.nombreSeccion }} · {{ curso.periodoAcademico }}</span>
+          </div>
+          @if (promedioDe(curso.idCurso) !== null) { <span class="fw-semibold" [appResaltarNota]="promedioDe(curso.idCurso)">Promedio final: {{ promedioDe(curso.idCurso) | resultadoNota }}</span> }
+          @else { <span class="ayuda">Promedio final pendiente · {{ notasDe(curso.idCurso).length }} de {{ requeridas }} calificaciones</span> }
+        </div>
+        <app-notas-tabla [notas]="notasDe(curso.idCurso)" [plana]="true" />
+      </section>
+    } @empty { <p class="ayuda">Aún no tienes cursos.</p> }
+  } @else {
+    @if (promedioVisible(); as item) {
+      <div class="panel promedio-box" style="padding: 18px 22px">
+        @if (item.cantidad >= requeridas) {
+          <span [appResaltarNota]="item.promedio">Promedio final: {{ item.promedio | resultadoNota }}</span>
+          <div class="ayuda">Calculado con tus {{ requeridas }} calificaciones, según su ponderación.</div>
+        } @else {
+          <span>Promedio final pendiente</span>
+          <div class="ayuda">Tienes {{ item.cantidad }} de {{ requeridas }} calificaciones. El promedio final aparece cuando estén las tres.</div>
+        }
+      </div>
+    }
+    <app-notas-tabla [notas]="visibles()" mensajeVacio="Aún no tienes calificaciones en este curso." />
+  }
+</section>

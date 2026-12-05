@@ -1,0 +1,16 @@
+<section class="pagina">
+  <app-encabezado titulo="Detalle del usuario">
+    <a appBoton="secundario" [routerLink]="rutas.admin.usuarios">Volver</a>
+  </app-encabezado>
+  <app-alerta [mensaje]="error()" />
+  @if (usuario(); as actual) {
+    <app-ficha [datos]="[
+      { etiqueta: 'DNI', valor: actual.dni },
+      { etiqueta: 'Nombre', valor: actual.nombre + ' ' + actual.apellido },
+      { etiqueta: 'Correo', valor: actual.email },
+      { etiqueta: 'Rol', valor: actual.nombreRol },
+      { etiqueta: 'Estado', valor: actual.estado ? 'Activo' : 'Inactivo', clase: actual.estado ? 'estado-on' : 'estado-off' },
+      { etiqueta: 'Creación', valor: fecha(actual.fechaCreacion) }
+    ]" />
+  }
+</section>

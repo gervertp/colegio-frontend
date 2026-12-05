@@ -1,0 +1,21 @@
+<section class="pagina">
+    <app-encabezado titulo="Detalle del docente">
+      <a appBoton="secundario" [routerLink]="rutas.admin.docentes">Volver</a>
+</app-encabezado>
+    <app-alerta [mensaje]="error()" />
+    @if (docente(); as d) {
+      <app-ficha class="mb-4" [datos]="[
+        { etiqueta: 'Código', valor: d.codigo },
+        { etiqueta: 'Docente', valor: d.apellido + ', ' + d.nombre },
+        { etiqueta: 'DNI', valor: d.dni },
+        { etiqueta: 'Correo', valor: d.email },
+        { etiqueta: 'Estado', valor: d.estado ? 'Activo' : 'Inactivo', clase: d.estado ? 'estado-on' : 'estado-off' },
+        { etiqueta: 'Especialidad', valor: d.especialidad || '—' },
+        { etiqueta: 'Grado académico', valor: d.gradoAcademico || '—' },
+        { etiqueta: 'Teléfono', valor: d.telefono || '—' }
+      ]" />
+
+      <h2 class="h5">Cursos que dicta</h2>
+      <app-docente-cursos-tabla [filas]="filas()" />
+    }
+  </section>

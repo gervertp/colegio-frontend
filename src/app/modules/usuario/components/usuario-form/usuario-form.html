@@ -1,0 +1,40 @@
+<app-modal-registro [titulo]="editando() ? 'Editar usuario' : 'Registrar administrador'" [bloqueado]="guardando()" (cierre)="cerrar()">
+  <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+    <div class="modal-body">
+      <app-alerta [mensaje]="errorForm()" />
+      <app-campo etiqueta="DNI" para="dni" [error]="form.controls.dni.invalid && form.controls.dni.touched ? 'El DNI debe tener 8 dígitos.' : ''">
+        <input id="dni" class="form-control" formControlName="dni" maxlength="8" inputmode="numeric" />
+      </app-campo>
+      <div class="row">
+        <app-campo etiqueta="Nombre" para="nombre" class="col-md-6">
+          <input id="nombre" class="form-control" formControlName="nombre" maxlength="100" />
+        </app-campo>
+        <app-campo etiqueta="Apellido" para="apellido" class="col-md-6">
+          <input id="apellido" class="form-control" formControlName="apellido" maxlength="100" />
+        </app-campo>
+      </div>
+      <app-campo etiqueta="Correo" para="email">
+        <input id="email" type="email" class="form-control" formControlName="email" maxlength="150" />
+      </app-campo>
+      <app-campo etiqueta="Contraseña" para="password" ayuda="{{ editando() ? 'Déjala vacía si no quieres cambiarla. Mínimo 8 caracteres.' : 'Mínimo 8 caracteres.' }}" [error]="form.controls.password.invalid && form.controls.password.touched ? 'La contraseña debe tener entre 8 y 72 caracteres.' : ''">
+        <input id="password" type="password" class="form-control" formControlName="password" maxlength="72" />
+      </app-campo>
+      <app-campo etiqueta="Rol" para="rol">
+        <select id="rol" class="form-select" formControlName="nombreRol">
+        <option value="ADMIN">ADMIN</option>
+        @if (editando()) {
+        <option value="DOCENTE">DOCENTE</option>
+        <option value="ALUMNO">ALUMNO</option>
+        }
+        </select>
+      </app-campo>
+      @if (editando()) {
+        <div class="form-check">
+          <input id="estado" class="form-check-input" type="checkbox" formControlName="estado" />
+          <label class="form-check-label" for="estado">Usuario activo</label>
+        </div>
+      }
+    </div>
+    <app-pie-modal [guardando]="guardando()" (cancelar)="cerrar()" />
+  </form>
+</app-modal-registro>

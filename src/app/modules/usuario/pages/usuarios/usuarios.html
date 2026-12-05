@@ -1,0 +1,12 @@
+<section class="pagina">
+  <app-encabezado titulo="Usuarios">
+    <button type="button" appBoton (click)="formulario.abrirNuevo()">
+    <i class="bi bi-plus-lg" aria-hidden="true"></i> Registrar administrador
+    </button>
+  </app-encabezado>
+  <p class="text-muted">Registra alumnos y docentes desde <a [routerLink]="rutas.admin.alumnos">Alumnos</a> o <a [routerLink]="rutas.admin.docentes">Docentes</a>. Su cuenta se crea junto con su ficha.</p>
+  <app-alerta [mensaje]="error()" />
+  <app-buscador [valor]="busqueda()" (buscar)="buscar($event)" placeholder="Nombre, DNI, correo o rol" ariaLabel="Buscar: Nombre, DNI, correo o rol" />
+  <app-usuario-tabla [usuarios]="filtrados()" [cargando]="cargando()" (editar)="formulario.abrirEdicion($event)" (baja)="baja($event)" (reactivar)="reactivar($event)" />
+</section>
+<app-usuario-form #formulario (guardado)="cargar()" />

@@ -1,0 +1,8 @@
+<section class="pagina">
+  <app-encabezado titulo="Panel del docente" />
+  <app-alerta [mensaje]="error()" />
+  <div class="tarjetas">
+    <app-tarjeta-resumen icono="bi-journal-bookmark" [total]="cursos().length" titulo="Cursos asignados" [ruta]="rutas.docente.cursos" />
+    <app-tarjeta-resumen icono="bi-clipboard-check" [total]="notas()" titulo="Calificaciones" [ruta]="rutas.docente.calificaciones" />
+  </div>
+</section>

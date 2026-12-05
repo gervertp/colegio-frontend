@@ -47,7 +47,7 @@ Los docentes registran notas de 0 a 20 y hasta tres evaluaciones por alumno y cu
 
 Misma forma que el backend: un módulo por dominio y una carpeta por capa.
 
-- `src/app/modules/<dominio>/`: `pages/`, `services/`, `models/` y `dto/`.
+- `src/app/modules/<dominio>/`: `pages/`, `components/`, `services/` y `models/`. Cada página y componente tiene su carpeta con archivos `.ts` y `.html`; se añade `.css` cuando necesita estilos propios.
 - `src/app/shared/`: seguridad, errores, rutas, componentes visuales, pipes y utilidades.
 - `src/app/layout/`: menú y estructura visual.
 - `src/app/routes/`: rutas de cada rol.

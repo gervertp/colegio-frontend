@@ -1,0 +1,4 @@
+<div class="modal-footer">
+  <button appBoton="secundario" type="button" (click)="cancelar.emit()">Cancelar</button>
+  <button appBoton type="submit" [disabled]="guardando()">{{ guardando() ? 'Guardando…' : 'Guardar' }}</button>
+</div>

@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
-import { LoginResponse } from '../dto/login.dto';
+import { LoginResponse } from '../models/sesion.model';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {

@@ -1,0 +1,24 @@
+<section class="pagina">
+    <app-encabezado titulo="Detalle del alumno">
+      <a appBoton="secundario" [routerLink]="rutas.admin.alumnos">Volver</a>
+</app-encabezado>
+    <app-alerta [mensaje]="error()" />
+    @if (alumno(); as a) {
+      <app-ficha class="mb-4" [datos]="[
+        { etiqueta: 'Código', valor: a.codigo },
+        { etiqueta: 'Alumno', valor: a.apellido + ', ' + a.nombre },
+        { etiqueta: 'DNI', valor: a.dni },
+        { etiqueta: 'Correo', valor: a.email },
+        { etiqueta: 'Estado', valor: a.estado ? 'Activo' : 'Inactivo', clase: a.estado ? 'estado-on' : 'estado-off' },
+        { etiqueta: 'Fecha de nacimiento', valor: a.fechaNacimiento ? fecha(a.fechaNacimiento) : '—' },
+        { etiqueta: 'DNI del apoderado', valor: a.dniApoderado || '—' },
+        { etiqueta: 'Teléfono', valor: a.telefono || '—' }
+      ]" />
+
+      <h2 class="h5">Grado y sección</h2>
+      <app-alumno-matriculas-tabla [matriculas]="matriculas()" />
+
+      <h2 class="h5">Cursos que lleva</h2>
+      <app-alumno-cursos-tabla [filas]="filas()" />
+    }
+  </section>

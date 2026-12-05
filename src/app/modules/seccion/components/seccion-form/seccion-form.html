@@ -1,0 +1,26 @@
+<app-modal-registro [titulo]="editando() ? 'Editar sección' : 'Registrar sección'" [bloqueado]="guardando()" (cierre)="cerrar()">
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <div class="modal-body">
+      <app-alerta [mensaje]="errorForm()" />
+      <app-campo etiqueta="Nivel" para="nivel">
+        <select id="nivel" class="form-select" formControlName="nivel">
+        <option value="PRIMARIA">Primaria</option>
+        <option value="SECUNDARIA">Secundaria</option>
+        </select>
+      </app-campo>
+      <app-campo etiqueta="Nombre" para="nombre" [error]="form.controls.nombreSeccion.touched && form.controls.nombreSeccion.invalid ? 'Ingresa el nombre de la sección.' : ''">
+        <input id="nombre" class="form-control" formControlName="nombreSeccion" maxlength="50" placeholder="1.° A" />
+      </app-campo>
+      <app-campo etiqueta="Periodo académico (año)" para="periodo" [error]="form.controls.periodoAcademico.touched && form.controls.periodoAcademico.invalid ? 'Ingresa el año del periodo, de 4 dígitos (por ejemplo 2026).' : ''">
+        <input id="periodo" class="form-control" formControlName="periodoAcademico" inputmode="numeric" maxlength="4" placeholder="2026" />
+      </app-campo>
+      <app-campo etiqueta="Capacidad máxima" para="cupo" [error]="form.controls.capacidadMaxima.touched && form.controls.capacidadMaxima.invalid ? 'La capacidad debe ser al menos 1.' : ''">
+        <input id="cupo" type="number" min="1" class="form-control" formControlName="capacidadMaxima" />
+      </app-campo>
+      @if (editando()) {
+        <div class="form-check"><input id="estado" class="form-check-input" type="checkbox" formControlName="estado" /><label class="form-check-label" for="estado">Sección activa</label></div>
+      }
+    </div>
+    <app-pie-modal [guardando]="guardando()" (cancelar)="cerrar()" />
+  </form>
+</app-modal-registro>

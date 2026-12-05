@@ -1,0 +1,9 @@
+<dialog #dialogo class="registro-dialog" [attr.aria-labelledby]="idTitulo" (cancel)="alCancelar($event)">
+  <div class="modal-content border-0">
+    <div class="modal-header">
+      <h2 class="modal-title fs-5" [id]="idTitulo">{{ titulo() }}</h2>
+      <button type="button" class="btn-close" [disabled]="bloqueado()" (click)="cierre.emit()" aria-label="Cerrar"></button>
+    </div>
+    <ng-content />
+  </div>
+</dialog>

@@ -1,0 +1,14 @@
+<app-modal-registro titulo="Registrar asignación" [bloqueado]="guardando()" (cierre)="cerrar()">
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <div class="modal-body">
+      <app-alerta [mensaje]="errorForm()" />
+      <app-campo etiqueta="Docente activo" para="docente" [error]="form.controls.idDocente.touched && form.controls.idDocente.invalid ? 'Selecciona un docente.' : ''">
+        <app-combo-buscable inputId="docente" formControlName="idDocente" [opciones]="opcionesDocentes()" placeholder="Selecciona" />
+      </app-campo>
+      <app-campo etiqueta="Curso activo" para="curso" ayuda="Un curso puede tener varios docentes. El mismo par no se repite." [error]="form.controls.idCurso.touched && form.controls.idCurso.invalid ? 'Selecciona un curso.' : ''">
+        <app-combo-buscable inputId="curso" formControlName="idCurso" [opciones]="opcionesCursos()" placeholder="Selecciona" />
+      </app-campo>
+    </div>
+    <app-pie-modal [guardando]="guardando()" (cancelar)="cerrar()" />
+  </form>
+</app-modal-registro>

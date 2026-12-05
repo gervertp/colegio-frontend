@@ -1,6 +1,6 @@
 import Swal from 'sweetalert2';
 
-const color = '#7c4dff';
+const color = 'var(--color-primario)';
 
 export function confirmar(titulo: string, texto: string): Promise<boolean> {
   return Swal.fire({

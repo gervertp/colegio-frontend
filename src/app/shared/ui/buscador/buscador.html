@@ -1,0 +1,5 @@
+<div class="input-group table-search">
+  <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+  <input type="search" class="form-control" [value]="valor()" [placeholder]="placeholder()" [attr.aria-label]="ariaLabel()"
+         (input)="buscar.emit($any($event.target).value)" />
+</div>

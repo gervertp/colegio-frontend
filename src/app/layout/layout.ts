@@ -1,6 +1,7 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
+import { Boton } from '../shared/ui/boton/boton';
 import { etiquetaRol } from '../modules/auth/models/sesion.model';
 import { RUTAS } from '../shared/routing/rutas';
 import { SesionService } from '../shared/security/sesion.service';
@@ -8,7 +9,8 @@ import { MENUS } from './menu';
 
 @Component({
   selector: 'app-layout',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [Boton, RouterOutlet, RouterLink, RouterLinkActive],
+  styleUrl: './layout.css',
   templateUrl: './layout.html',
 })
 export class Layout implements OnInit {

@@ -1,0 +1,16 @@
+<section class="pagina">
+  <app-encabezado [titulo]="gradoActual() ? gradoActual()?.titulo : 'Secciones'" [subtitulo]="gradoActual() ? nivelTexto(gradoActual()!.nivel) : ''">
+    @if (gradoActual()) { <button type="button" appBoton="secundario" (click)="volver()">Volver</button> }
+    <button type="button" appBoton (click)="formulario.abrirNuevo(gradoActual())"><i class="bi bi-plus-lg"></i> Registrar sección</button>
+  </app-encabezado>
+  <app-alerta [mensaje]="error()" />
+  <app-buscador [valor]="busqueda()" (buscar)="buscar($event)" [placeholder]="gradoActual() ? 'Sección o periodo' : 'Grado, sección o periodo'" ariaLabel="Buscar" />
+  @if (cargando()) {
+    <p class="ayuda">Cargando…</p>
+  } @else if (!gradoActual()) {
+    <app-grados-lista [grupos]="grupos()" (ver)="verGrado($event.nivel, $event.titulo)" />
+  } @else {
+    <app-seccion-tarjetas [secciones]="seccionesDelGrado()" (editar)="formulario.abrirEdicion($event)" (baja)="baja($event)" />
+  }
+</section>
+<app-seccion-form #formulario (guardado)="cargar()" />

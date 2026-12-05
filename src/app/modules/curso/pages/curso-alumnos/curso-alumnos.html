@@ -1,0 +1,9 @@
+<section class="pagina">
+    <app-encabezado [titulo]="curso()?.nombre ?? 'Curso'" [subtitulo]="curso() ? curso()!.nombreSeccion + ' · ' + curso()!.periodoAcademico + ' · ' + alumnos().length + ' alumnos' : ''">
+      <a appBoton="secundario" [routerLink]="rutas.docente.cursos">Volver</a>
+      @if (curso(); as c) { <a appBoton [routerLink]="[rutas.docente.calificaciones, c.idCurso]"><i class="bi bi-clipboard-check"></i> Ver calificaciones</a> }
+</app-encabezado>
+    <app-alerta [mensaje]="error()" />
+    <app-buscador [valor]="busqueda()" (buscar)="buscar($event)" placeholder="Alumno, código o DNI" ariaLabel="Buscar alumnos" />
+    <app-curso-alumnos-tabla [alumnos]="filtrados()" [cargando]="cargando()" />
+  </section>

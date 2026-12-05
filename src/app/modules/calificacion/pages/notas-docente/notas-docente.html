@@ -1,0 +1,24 @@
+<section class="pagina">
+  <app-encabezado [titulo]="cursoActual() ? cursoActual()?.nombre : 'Calificaciones'" [subtitulo]="cursoActual() ? cursoActual()!.nombreSeccion + ' · ' + cursoActual()!.periodoAcademico : ''">
+    @if (cursoActual()) {
+    <a appBoton="secundario" [routerLink]="rutas.docente.calificaciones">Volver</a>
+    }
+  </app-encabezado>
+  <app-alerta [mensaje]="error()" />
+  @if (!cursoActual()) {
+    <div class="curso-grid">
+      @for (curso of cursos(); track curso.idCurso) {
+        <app-tarjeta [titulo]="curso.nombre">
+          <p class="curso-linea"><i class="bi bi-diagram-3"></i> {{ curso.nombreSeccion }}</p>
+          <p class="curso-linea"><i class="bi bi-calendar3"></i> Periodo {{ curso.periodoAcademico }}</p>
+          <a appBoton [routerLink]="[rutas.docente.calificaciones, curso.idCurso]">Ver calificaciones</a>
+        </app-tarjeta>
+      } @empty { <p class="ayuda">No tienes cursos asignados.</p> }
+    </div>
+  } @else {
+    <app-buscador [valor]="busqueda()" (buscar)="buscar($event)" placeholder="Alumno, código o DNI" ariaLabel="Buscar alumnos" />
+    <app-notas-matriz [filas]="filas()" [cargando]="cargando()" [porPagina]="porPagina" [pagina]="paginaVisible()" (paginaChange)="pagina.set($event)"
+      (agregar)="formulario.abrirNuevo($event)" (editar)="formulario.abrirEdicion($event)" (eliminar)="eliminar($event)" />
+  }
+</section>
+<app-nota-form #formulario [cursos]="cursos()" [alumnos]="alumnos()" [notas]="notas()" [idCurso]="cursoId()" (guardado)="cargar()" />

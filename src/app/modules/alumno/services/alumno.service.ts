@@ -1,10 +1,9 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { AlumnoCrear, AlumnoEditar } from '../dto/alumno.dto';
-import { CuentaDatos } from '../../usuario/dto/usuario.dto';
+import { AlumnoCrear, AlumnoEditar, Alumno } from '../models/alumno.model';
+import { CuentaDatos } from '../../usuario/models/usuario.model';
 import { environment } from '../../../../environments/environment';
-import { Alumno } from '../models/alumno.model';
 
 @Injectable({ providedIn: 'root' })
 export class AlumnoService {

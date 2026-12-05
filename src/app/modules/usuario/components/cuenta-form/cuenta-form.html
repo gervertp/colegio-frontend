@@ -1,0 +1,25 @@
+<fieldset [formGroup]="grupo()">
+  @if (parte() === 'personales') {
+  <legend class="fs-6 fw-semibold">Datos personales</legend>
+  <app-campo etiqueta="DNI" para="cuenta-dni" [requerido]="true" [error]="grupo().controls.dni.touched && grupo().controls.dni.invalid ? 'Ingresa un DNI de 8 dígitos.' : ''">
+    <input id="cuenta-dni" class="form-control" formControlName="dni" maxlength="8" inputmode="numeric" />
+  </app-campo>
+  <div class="row">
+    <app-campo etiqueta="Nombres" para="cuenta-nombre" class="col-md-6" [requerido]="true" [error]="grupo().controls.nombre.touched && grupo().controls.nombre.invalid ? 'Ingresa los nombres (solo letras).' : ''">
+      <input id="cuenta-nombre" class="form-control" formControlName="nombre" maxlength="100" autocomplete="given-name" />
+    </app-campo>
+    <app-campo etiqueta="Apellidos" para="cuenta-apellido" class="col-md-6" [requerido]="true" [error]="grupo().controls.apellido.touched && grupo().controls.apellido.invalid ? 'Ingresa los apellidos (solo letras).' : ''">
+      <input id="cuenta-apellido" class="form-control" formControlName="apellido" maxlength="100" autocomplete="family-name" />
+    </app-campo>
+  </div>
+  } @else {
+  <legend class="fs-6 fw-semibold">Cuenta de acceso</legend>
+  <div class="ayuda mb-3">Con estos datos la persona iniciará sesión en el sistema.</div>
+  <app-campo etiqueta="Correo de acceso" para="cuenta-email" [requerido]="true" [error]="grupo().controls.email.touched && grupo().controls.email.invalid ? 'Ingresa un correo válido.' : ''">
+    <input id="cuenta-email" class="form-control" type="email" formControlName="email" maxlength="150" autocomplete="off" />
+  </app-campo>
+  <app-campo etiqueta="{{ editando() ? 'Nueva contraseña (opcional)' : 'Contraseña' }}" para="cuenta-password" [requerido]="!editando()" ayuda="{{ editando() ? 'Déjala vacía para conservar la contraseña actual.' : 'Se usará junto con el correo para iniciar sesión.' }} Entre 8 y 72 caracteres." [error]="grupo().controls.password.touched && grupo().controls.password.invalid ? 'La contraseña debe tener entre 8 y 72 caracteres.' : ''">
+    <input id="cuenta-password" class="form-control" type="password" formControlName="password" maxlength="72" autocomplete="new-password" />
+  </app-campo>
+  }
+</fieldset>

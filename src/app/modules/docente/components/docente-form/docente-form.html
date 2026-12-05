@@ -1,0 +1,53 @@
+<app-modal-registro [titulo]="editando() ? 'Editar docente' : 'Registrar docente'" [bloqueado]="guardando()" (cierre)="cerrar()">
+  <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+    @if (!unPaso()) { <app-pasos [pasos]="titulos" [actual]="paso()" /> }
+    <fieldset class="modal-body border-0 m-0" [disabled]="guardando()">
+      <app-alerta [mensaje]="errorForm()" />
+      @if (unPaso() || paso() === 1) {
+      @if (editando(); as docente) {
+        <app-campo etiqueta="Código" para="codigo">
+          <input id="codigo" class="form-control" [value]="docente.codigo" readonly />
+        </app-campo>
+      }
+      @if (!editando() && disponibles().length) {
+        <div class="form-check mb-3">
+          <input id="vincular-cuenta" class="form-check-input" type="checkbox" [checked]="vincular()" (change)="cambiarVinculo($event)" />
+          <label class="form-check-label" for="vincular-cuenta">Completar una cuenta existente sin ficha</label>
+        </div>
+      }
+      @if (vincular() && !editando()) {
+        <app-campo etiqueta="Cuenta de docente" para="usuario" ayuda="Se conservarán su correo y contraseña actuales." [error]="form.controls.idUsuario.invalid && form.controls.idUsuario.touched ? 'Selecciona una cuenta.' : ''">
+          <app-combo-buscable inputId="usuario" formControlName="idUsuario" [opciones]="opcionesCuentas()" placeholder="Selecciona una cuenta" />
+        </app-campo>
+      } @else {
+        <app-cuenta-form parte="personales" [grupo]="form.controls.usuario" [editando]="!!editando()" />
+      }
+      <h3 class="fs-6 fw-semibold">Datos profesionales</h3>
+      <app-campo etiqueta="Especialidad" para="especialidad" [requerido]="true" [error]="form.controls.especialidad.touched && form.controls.especialidad.invalid ? 'Ingresa la especialidad.' : ''">
+        <input id="especialidad" class="form-control" formControlName="especialidad" maxlength="150" />
+      </app-campo>
+      <app-campo etiqueta="Grado académico" para="grado" [opcional]="true" [error]="form.controls.gradoAcademico.touched && form.controls.gradoAcademico.invalid ? 'El grado académico no puede superar 100 caracteres.' : ''">
+        <input id="grado" class="form-control" formControlName="gradoAcademico" maxlength="100" />
+      </app-campo>
+      <app-campo etiqueta="Teléfono" para="telefono" [opcional]="true" [error]="form.controls.telefono.touched && form.controls.telefono.invalid ? 'El teléfono solo admite números, espacios, guiones, paréntesis y +.' : ''">
+        <input id="telefono" class="form-control" formControlName="telefono" maxlength="20" />
+      </app-campo>
+      }
+      @if (!unPaso() && paso() === 2) {
+        <app-cuenta-form parte="acceso" [grupo]="form.controls.usuario" [editando]="!!editando()" />
+      }
+    </fieldset>
+    <div class="modal-footer">
+      @if (!unPaso() && paso() === 2) {
+        <button type="button" appBoton="secundario" [disabled]="guardando()" (click)="paso.set(1)">Atrás</button>
+      } @else {
+        <button type="button" appBoton="secundario" [disabled]="guardando()" (click)="cerrar()">Cancelar</button>
+      }
+      @if (!unPaso() && paso() === 1) {
+        <button type="button" appBoton (click)="siguiente()">Siguiente <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+      } @else {
+        <button type="submit" appBoton [disabled]="guardando()">{{ guardando() ? 'Guardando…' : 'Guardar' }}</button>
+      }
+    </div>
+  </form>
+</app-modal-registro>

@@ -1,0 +1,24 @@
+<section class="pagina">
+  <app-encabezado [titulo]="seccionActual() ? seccionActual()?.nombreSeccion : (nav.gradoActual() ? nav.gradoActual()?.titulo : 'Matrículas')" [subtitulo]="seccionActual() ? nivelTexto(seccionActual()!.nivel) + ' · ' + seccionActual()!.periodoAcademico : (nav.gradoActual() ? nivelTexto(nav.gradoActual()!.nivel) : '')">
+    @if (seccionActual()) {
+    <button type="button" appBoton="secundario" (click)="volver()">Volver</button>
+    <button type="button" appBoton (click)="formulario.abrirNuevo(seccionId())"><i class="bi bi-plus-lg"></i> Registrar matrícula</button>
+    } @else if (nav.gradoActual()) {
+    <button type="button" appBoton="secundario" (click)="volver()">Volver</button>
+    }
+  </app-encabezado>
+  <app-alerta [mensaje]="error()" />
+  <app-buscador [valor]="busqueda()" (buscar)="buscar($event)" [placeholder]="seccionActual() ? 'Alumno, código o DNI' : 'Sección o periodo'" [ariaLabel]="seccionActual() ? 'Buscar matrículas' : 'Buscar secciones'" />
+  @if (cargando()) {
+    <p class="ayuda">Cargando…</p>
+  } @else if (!seccionActual()) {
+    @if (!nav.gradoActual()) {
+      <app-grados-lista [grupos]="nav.grupos()" (ver)="verGrado($event.nivel, $event.titulo)" />
+    } @else {
+      <app-secciones-selector [secciones]="nav.seccionesDelGrado()" icono="bi-people" [detalle]="detalle" textoBoton="Ver matrículas" (elegir)="elegir($event)" />
+    }
+  } @else {
+    <app-matricula-tabla [matriculas]="deLaSeccion()" (baja)="baja($event)" (reactivar)="reactivar($event)" />
+  }
+</section>
+<app-matricula-form #formulario [alumnos]="alumnosActivos()" [secciones]="secciones()" (guardado)="cargar()" />

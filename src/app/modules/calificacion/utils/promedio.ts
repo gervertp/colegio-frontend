@@ -15,3 +15,9 @@ export function promedioPonderado(notas: { calificacion: number | string }[]): n
 export function promedioFinal(notas: { calificacion: number | string }[]): number | null {
   return notas.length >= NOTAS_REQUERIDAS ? promedioPonderado(notas) : null;
 }
+
+/** Color de la insignia de una nota: verde si aprueba (11 o más), rojo si no; sin insignia si no hay nota. */
+export function claseNota(nota: number | string | null | undefined): string {
+  if (nota === null || nota === undefined || nota === '') return '';
+  return Number(nota) >= 11 ? 'nota-chip nota-aprobada' : 'nota-chip nota-desaprobada';
+}

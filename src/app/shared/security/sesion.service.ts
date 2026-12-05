@@ -1,6 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { LoginResponse } from '../../modules/auth/dto/login.dto';
-import { Sesion } from '../../modules/auth/models/sesion.model';
+import { LoginResponse, Sesion } from '../../modules/auth/models/sesion.model';
 
 const CLAVE = 'colegio.sesion';
 

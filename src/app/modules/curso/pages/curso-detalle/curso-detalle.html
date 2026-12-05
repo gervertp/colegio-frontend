@@ -1,0 +1,17 @@
+<section class="pagina">
+  <app-encabezado titulo="Detalle del curso">
+    <a appBoton="secundario" [routerLink]="rutas.admin.cursos">Volver</a>
+  </app-encabezado>
+  <app-alerta [mensaje]="error()" />
+  @if (curso(); as actual) {
+    <app-ficha [datos]="[
+      { etiqueta: 'Nombre', valor: actual.nombre },
+      { etiqueta: 'Docente', valor: actual.nombresDocentes || 'Por asignar' },
+      { etiqueta: 'Descripción', valor: actual.descripcion || '—' },
+      { etiqueta: 'Sección', valor: actual.nombreSeccion },
+      { etiqueta: 'Periodo', valor: actual.periodoAcademico },
+      { etiqueta: 'Estado', valor: actual.estado ? 'Activo' : 'Inactivo', clase: actual.estado ? 'estado-on' : 'estado-off' },
+      { etiqueta: 'Creación', valor: fecha(actual.fechaCreacion) }
+    ]" />
+  }
+</section>

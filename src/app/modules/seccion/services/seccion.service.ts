@@ -1,9 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { SeccionCrear, SeccionEditar } from '../dto/seccion.dto';
+import { SeccionCrear, SeccionEditar, Seccion } from '../models/seccion.model';
 import { environment } from '../../../../environments/environment';
-import { Seccion } from '../models/seccion.model';
 
 @Injectable({ providedIn: 'root' })
 export class SeccionService {

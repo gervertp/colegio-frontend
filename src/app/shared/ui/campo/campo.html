@@ -1,0 +1,8 @@
+<label class="form-label" [for]="para()">
+  {{ etiqueta() }}
+  @if (requerido()) { <span class="req">*</span> }
+  @if (opcional()) { <span class="opcional">(opcional)</span> }
+</label>
+<ng-content />
+@if (ayuda()) { <div class="ayuda">{{ ayuda() }}</div> }
+@if (error()) { <div class="form-error">{{ error() }}</div> }

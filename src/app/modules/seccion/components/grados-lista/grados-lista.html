@@ -1,0 +1,11 @@
+@for (grupo of grupos(); track grupo.nivel) {
+  <h2 class="h5 mt-2">{{ grupo.titulo }}</h2>
+  <div class="curso-grid">
+    @for (grado of grupo.grados; track grado.titulo) {
+      <app-tarjeta [titulo]="grado.titulo">
+        <p class="curso-linea"><i class="bi bi-diagram-3"></i> {{ grado.secciones.length }} {{ grado.secciones.length === 1 ? 'sección' : 'secciones' }}</p>
+        <button type="button" appBoton (click)="ver.emit({ nivel: grupo.nivel, titulo: grado.titulo })">Ver secciones</button>
+      </app-tarjeta>
+    }
+  </div>
+} @empty { <section class="panel"><p class="empty-state">No hay secciones para mostrar.</p></section> }

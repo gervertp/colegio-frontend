@@ -1,0 +1,8 @@
+<article class="panel">
+  <dl class="ficha">
+    @for (dato of datos(); track dato.etiqueta) {
+      <dt>{{ dato.etiqueta }}</dt>
+      <dd><span [class]="dato.clase ?? ''">{{ dato.valor === '' || dato.valor === null || dato.valor === undefined ? '—' : dato.valor }}</span></dd>
+    }
+  </dl>
+</article>

@@ -1,0 +1,53 @@
+<section [class.panel]="!plana()">
+  <div class="table-responsive">
+    <table class="table table-striped align-middle mb-0">
+      <thead>
+        <tr>
+          @for (columna of columnas(); track columna.titulo) {
+            <th scope="col">{{ columna.titulo }} @if (columna.sufijo) { <span class="peso-th">{{ columna.sufijo }}</span> }</th>
+          }
+          @if (acciones().length) { <th scope="col">Acciones</th> }
+        </tr>
+      </thead>
+      <tbody>
+        @if (cargando()) {
+          <tr><td [attr.colspan]="totalColumnas()" class="empty-state">Cargando…</td></tr>
+        } @else {
+          @for (fila of datos() | paginar: pagina() : tamano(); track fila) {
+            <tr>
+              @for (columna of columnas(); track columna.titulo) {
+                <td>
+                  @if (columna.clase?.(fila); as clase) {
+                    <span [class]="clase" [title]="columna.ayuda?.(fila) ?? ''">{{ texto(columna, fila) }}</span>
+                  } @else {
+                    {{ texto(columna, fila) }}
+                  }
+                </td>
+              }
+              @if (acciones().length) {
+                <td>
+                  <div class="actions">
+                    @for (item of acciones(); track item.clave) {
+                      @if (!item.visible || item.visible(fila)) {
+                        @if (item.enlace) {
+                          <a [appBoton]="item.variante" [routerLink]="item.enlace(fila)" [title]="item.titulo" [attr.aria-label]="item.titulo"><i [class]="'bi ' + item.icono" aria-hidden="true"></i></a>
+                        } @else {
+                          <button [appBoton]="item.variante" type="button" [title]="item.titulo" [attr.aria-label]="item.titulo" (click)="accion.emit({ clave: item.clave, fila })"><i [class]="'bi ' + item.icono" aria-hidden="true"></i></button>
+                        }
+                      }
+                    }
+                  </div>
+                </td>
+              }
+            </tr>
+          } @empty {
+            <tr><td [attr.colspan]="totalColumnas()" class="empty-state">{{ vacio() }}</td></tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+  @if (porPagina()) {
+    <div class="table-footer"><app-paginacion [total]="datos().length" [porPagina]="porPagina()" [pagina]="pagina()" (paginaChange)="pagina.set($event)" /></div>
+  }
+</section>

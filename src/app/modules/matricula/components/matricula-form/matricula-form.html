@@ -1,0 +1,14 @@
+<app-modal-registro titulo="Registrar matrícula" [bloqueado]="guardando()" (cierre)="cerrar()">
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <div class="modal-body">
+      <app-alerta [mensaje]="errorForm()" />
+      <app-campo etiqueta="Alumno activo" para="alumno" ayuda="{{ alumnos().length ? 'Solo aparecen los alumnos que aún no tienen sección en este periodo.' : 'No quedan alumnos sin sección en este periodo.' }}" [error]="form.controls.idAlumno.touched && form.controls.idAlumno.invalid ? 'Selecciona un alumno.' : ''">
+        <app-combo-buscable inputId="alumno" formControlName="idAlumno" [opciones]="opcionesAlumnos()" placeholder="Selecciona" />
+      </app-campo>
+      <app-campo etiqueta="Sección" para="seccion" [error]="form.controls.idSeccion.touched && form.controls.idSeccion.invalid ? 'Selecciona una sección.' : ''">
+        <app-combo-buscable inputId="seccion" formControlName="idSeccion" [opciones]="opcionesSecciones()" placeholder="Selecciona" />
+      </app-campo>
+    </div>
+    <app-pie-modal [guardando]="guardando()" (cancelar)="cerrar()" />
+  </form>
+</app-modal-registro>

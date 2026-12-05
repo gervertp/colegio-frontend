@@ -8,17 +8,17 @@ export const routes: Routes = [
     path: 'login',
     canActivate: [loginGuard],
     title: 'Iniciar sesión',
-    loadComponent: () => import('./modules/auth/pages/login').then((m) => m.Login),
+    loadComponent: () => import('./modules/auth/pages/login/login').then((m) => m.Login),
   },
   {
     path: 'acceso-denegado',
     title: 'Acceso denegado',
-    loadComponent: () => import('./shared/exception/pages/acceso-denegado').then((m) => m.AccesoDenegado),
+    loadComponent: () => import('./shared/exception/pages/acceso-denegado/acceso-denegado').then((m) => m.AccesoDenegado),
   },
   {
     path: 'no-encontrado',
     title: 'No encontrado',
-    loadComponent: () => import('./shared/exception/pages/no-encontrado').then((m) => m.NoEncontrado),
+    loadComponent: () => import('./shared/exception/pages/no-encontrado/no-encontrado').then((m) => m.NoEncontrado),
   },
   {
     path: '',

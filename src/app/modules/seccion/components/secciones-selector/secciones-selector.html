@@ -1,0 +1,9 @@
+<div class="curso-grid">
+  @for (seccion of secciones(); track seccion.idSeccion) {
+    <app-tarjeta [titulo]="seccion.nombreSeccion">
+      <p class="curso-linea"><i class="bi bi-calendar3"></i> Periodo {{ seccion.periodoAcademico }}</p>
+      <p class="curso-linea"><i [class]="'bi ' + icono()"></i> {{ detalle()(seccion) }}</p>
+      <button type="button" appBoton (click)="elegir.emit(seccion.idSeccion)">{{ textoBoton() }}</button>
+    </app-tarjeta>
+  } @empty { <p class="ayuda">No hay secciones para mostrar.</p> }
+</div>

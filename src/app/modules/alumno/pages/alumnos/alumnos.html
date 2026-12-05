@@ -1,0 +1,9 @@
+<section class="pagina">
+  <app-encabezado titulo="Alumnos">
+    <button type="button" appBoton (click)="formulario.abrirNuevo()"><i class="bi bi-plus-lg" aria-hidden="true"></i> Registrar nuevo</button>
+  </app-encabezado>
+  <app-alerta [mensaje]="error()" />
+  <app-buscador [valor]="busqueda()" (buscar)="buscar($event)" placeholder="Nombre, código, DNI o correo" ariaLabel="Buscar alumnos" />
+  <app-alumno-tabla [alumnos]="filtrados()" [cargando]="cargando()" (editar)="formulario.abrirEdicion($event)" (baja)="baja($event)" />
+</section>
+<app-alumno-form #formulario [disponibles]="disponibles()" (guardado)="cargar()" />

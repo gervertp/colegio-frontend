@@ -1,0 +1,13 @@
+<div class="curso-grid">
+  @for (seccion of secciones(); track seccion.idSeccion) {
+    <app-tarjeta [titulo]="seccion.nombreSeccion" [inactiva]="!seccion.estado">
+      <p class="curso-linea"><i class="bi bi-calendar3"></i> Periodo {{ seccion.periodoAcademico }}</p>
+      <p class="curso-linea"><i class="bi bi-people"></i> Cupo {{ seccion.capacidadMaxima }}</p>
+      <p class="curso-linea"><span [class]="seccion.estado ? 'estado-on' : 'estado-off'">{{ seccion.estado ? 'Activa' : 'Inactiva' }}</span></p>
+      <div class="curso-botones">
+        <button type="button" appBoton="editar" (click)="editar.emit(seccion)"><i class="bi bi-pencil-square"></i> Editar</button>
+        @if (seccion.estado) { <button type="button" appBoton="peligro-borde" (click)="baja.emit(seccion)"><i class="bi bi-slash-circle"></i> Dar de baja</button> }
+      </div>
+    </app-tarjeta>
+  } @empty { <p class="ayuda">No hay secciones para mostrar.</p> }
+</div>

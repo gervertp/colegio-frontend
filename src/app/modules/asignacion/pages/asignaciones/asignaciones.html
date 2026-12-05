@@ -1,0 +1,24 @@
+<section class="pagina">
+  <app-encabezado [titulo]="seccionActual() ? seccionActual()?.nombreSeccion : (nav.gradoActual() ? nav.gradoActual()?.titulo : 'Asignaciones')" [subtitulo]="seccionActual() ? nivelTexto(seccionActual()!.nivel) + ' · ' + seccionActual()!.periodoAcademico : (nav.gradoActual() ? nivelTexto(nav.gradoActual()!.nivel) : '')">
+    @if (seccionActual()) {
+    <button type="button" appBoton="secundario" (click)="volver()">Volver</button>
+    <button type="button" appBoton (click)="formulario.abrirNuevo()"><i class="bi bi-plus-lg"></i> Registrar asignación</button>
+    } @else if (nav.gradoActual()) {
+    <button type="button" appBoton="secundario" (click)="volver()">Volver</button>
+    }
+  </app-encabezado>
+  <app-alerta [mensaje]="error()" />
+  <app-buscador [valor]="busqueda()" (buscar)="buscar($event)" [placeholder]="seccionActual() ? 'Docente o curso' : 'Sección o periodo'" [ariaLabel]="seccionActual() ? 'Buscar asignaciones' : 'Buscar secciones'" />
+  @if (cargando()) {
+    <p class="ayuda">Cargando…</p>
+  } @else if (!seccionActual()) {
+    @if (!nav.gradoActual()) {
+      <app-grados-lista [grupos]="nav.grupos()" (ver)="verGrado($event.nivel, $event.titulo)" />
+    } @else {
+      <app-secciones-selector [secciones]="nav.seccionesDelGrado()" icono="bi-person-workspace" [detalle]="detalle" textoBoton="Ver asignaciones" (elegir)="elegir($event)" />
+    }
+  } @else {
+    <app-asignacion-tabla [asignaciones]="deLaSeccion()" (baja)="baja($event)" (reactivar)="reactivar($event)" />
+  }
+</section>
+<app-asignacion-form #formulario [docentes]="docentes()" [cursos]="cursosDeLaSeccion()" (guardado)="cargar()" />
