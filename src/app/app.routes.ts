@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { authGuard, inicioGuard, loginGuard, rolGuard } from './core/guards';
+import { authGuard, inicioGuard, loginGuard, rolGuard } from './shared/security/guards';
 import { Layout } from './layout/layout';
 
 export const routes: Routes = [
@@ -8,17 +8,17 @@ export const routes: Routes = [
     path: 'login',
     canActivate: [loginGuard],
     title: 'Iniciar sesión',
-    loadComponent: () => import('./pages/login/login').then((m) => m.Login),
+    loadComponent: () => import('./modules/auth/pages/login').then((m) => m.Login),
   },
   {
     path: 'acceso-denegado',
     title: 'Acceso denegado',
-    loadComponent: () => import('./pages/acceso-denegado/acceso-denegado').then((m) => m.AccesoDenegado),
+    loadComponent: () => import('./shared/exception/pages/acceso-denegado').then((m) => m.AccesoDenegado),
   },
   {
     path: 'no-encontrado',
     title: 'No encontrado',
-    loadComponent: () => import('./pages/no-encontrado/no-encontrado').then((m) => m.NoEncontrado),
+    loadComponent: () => import('./shared/exception/pages/no-encontrado').then((m) => m.NoEncontrado),
   },
   {
     path: '',

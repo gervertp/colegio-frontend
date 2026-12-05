@@ -45,12 +45,14 @@ Los docentes registran notas de 0 a 20 y hasta tres evaluaciones por alumno y cu
 
 ## Organización
 
-- `src/app/core/`: autenticación, sesión, guards e interceptor.
-- `src/app/features/`: funcionalidades por rol y archivos de rutas.
-- `src/app/modelos/` y `servicios/`: modelos y consumo HTTP.
-- `src/app/shared/`: formulario compartido de cuenta, avisos, pipes, directiva y paginación.
+Misma forma que el backend: un módulo por dominio y una carpeta por capa.
+
+- `src/app/modules/<dominio>/`: `pages/`, `services/`, `models/` y `dto/`.
+- `src/app/shared/`: seguridad, errores, rutas, componentes visuales, pipes y utilidades.
 - `src/app/layout/`: menú y estructura visual.
-- `src/app/pages/`: login, acceso denegado y página 404.
+- `src/app/routes/`: rutas de cada rol.
+
+La correspondencia con el backend y el recorrido de una petición están en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md).
 
 ## Compilación
 

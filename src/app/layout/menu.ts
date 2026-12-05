@@ -1,5 +1,5 @@
-import { Rol } from '../core/modelos';
-import { RUTAS } from '../core/rutas';
+import { Rol } from '../modules/auth/models/sesion.model';
+import { RUTAS } from '../shared/routing/rutas';
 
 export interface ItemMenu {
   texto: string;

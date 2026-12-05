@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { ultimaPagina } from '../../paginar.pipe';
+import { ultimaPagina } from '../../pipes/paginar.pipe';
 
 @Component({
   selector: 'app-paginacion',

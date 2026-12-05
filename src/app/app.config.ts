@@ -2,9 +2,9 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideRouter, TitleStrategy, withInMemoryScrolling, withPreloading } from '@angular/router';
 import { routes } from './app.routes';
-import { authInterceptor } from './core/auth.interceptor';
-import { PrecargaPorRol } from './core/precarga.strategy';
-import { TituloStrategy } from './core/titulo.strategy';
+import { authInterceptor } from './shared/security/auth.interceptor';
+import { PrecargaPorRol } from './shared/routing/precarga.strategy';
+import { TituloStrategy } from './shared/routing/titulo.strategy';
 
 export const appConfig: ApplicationConfig = {
   providers: [

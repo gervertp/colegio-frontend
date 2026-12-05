@@ -1,9 +1,9 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
-import { etiquetaRol } from '../core/modelos';
-import { RUTAS } from '../core/rutas';
-import { SesionService } from '../core/sesion.service';
+import { etiquetaRol } from '../modules/auth/models/sesion.model';
+import { RUTAS } from '../shared/routing/rutas';
+import { SesionService } from '../shared/security/sesion.service';
 import { MENUS } from './menu';
 
 @Component({
