@@ -1,3 +1,4 @@
+import { RUTAS } from '../../core/rutas';
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { rutaInicio } from '../../core/modelos';
@@ -19,6 +20,6 @@ export class AccesoDenegado {
   private readonly sesion = inject(SesionService);
   readonly destino = computed(() => {
     const actual = this.sesion.sesion();
-    return actual && this.sesion.vigente() ? rutaInicio(actual.rol) : '/login';
+    return actual && this.sesion.vigente() ? rutaInicio(actual.rol) : RUTAS.login;
   });
 }

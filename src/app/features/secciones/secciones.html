@@ -1,0 +1,72 @@
+<section class="pagina">
+  <header class="page-heading">
+    <div>
+      <h1>{{ gradoActual() ? gradoActual()?.titulo : 'Secciones' }}</h1>
+      @if (gradoActual(); as grado) { <p class="ayuda">{{ nivelTexto(grado.nivel) }}</p> }
+    </div>
+    <div class="page-actions">
+      @if (gradoActual()) { <button type="button" class="btn btn-outline-secondary" (click)="volver()">Volver</button> }
+      <button type="button" class="btn btn-primary" (click)="abrirNuevo()"><i class="bi bi-plus-lg"></i> Registrar sección</button>
+    </div>
+  </header>
+  @if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+  <app-buscador [valor]="busqueda()" (buscar)="buscar($event)" [placeholder]="gradoActual() ? 'Sección o periodo' : 'Grado, sección o periodo'" ariaLabel="Buscar" />
+  @if (cargando()) {
+    <p class="ayuda">Cargando…</p>
+  } @else if (!gradoActual()) {
+    @if (grupos().length === 0) {
+      <section class="panel"><p class="empty-state">No hay secciones para mostrar.</p></section>
+    }
+    @for (grupo of grupos(); track grupo.nivel) {
+      <h2 class="h5 mt-2">{{ grupo.titulo }}</h2>
+      <div class="curso-grid">
+        @for (grado of grupo.grados; track grado.titulo) {
+          <article class="curso-card">
+            <h2>{{ grado.titulo }}</h2>
+            <p class="curso-linea"><i class="bi bi-diagram-3"></i> {{ grado.secciones.length }} {{ grado.secciones.length === 1 ? 'sección' : 'secciones' }}</p>
+            <button type="button" class="btn btn-primary" (click)="verGrado(grupo.nivel, grado.titulo)">Ver secciones</button>
+          </article>
+        }
+      </div>
+    }
+  } @else {
+    <div class="curso-grid">
+      @for (seccion of seccionesDelGrado(); track seccion.idSeccion) {
+        <article class="curso-card" [class.inactiva]="!seccion.estado">
+          <h2>{{ seccion.nombreSeccion }}</h2>
+          <p class="curso-linea"><i class="bi bi-calendar3"></i> Periodo {{ seccion.periodoAcademico }}</p>
+          <p class="curso-linea"><i class="bi bi-people"></i> Cupo {{ seccion.capacidadMaxima }}</p>
+          <p class="curso-linea"><span [class]="seccion.estado ? 'estado-on' : 'estado-off'">{{ seccion.estado ? 'Activa' : 'Inactiva' }}</span></p>
+          <div class="curso-botones">
+            <button type="button" class="btn btn-warning" (click)="abrirEdicion(seccion)"><i class="bi bi-pencil-square"></i> Editar</button>
+            @if (seccion.estado) { <button type="button" class="btn btn-outline-danger" (click)="baja(seccion)"><i class="bi bi-slash-circle"></i> Dar de baja</button> }
+          </div>
+        </article>
+      } @empty { <p class="ayuda">No hay secciones para mostrar.</p> }
+    </div>
+  }
+</section>
+<app-modal-registro [titulo]="editando() ? 'Editar sección' : 'Registrar sección'" [bloqueado]="guardando()" (cierre)="cerrar()">
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <div class="modal-body">
+      @if (errorForm()) { <div class="alert alert-danger">{{ errorForm() }}</div> }
+      <div class="mb-3">
+        <label class="form-label" for="nivel">Nivel</label>
+        <select id="nivel" class="form-select" formControlName="nivel">
+          <option value="PRIMARIA">Primaria</option>
+          <option value="SECUNDARIA">Secundaria</option>
+        </select>
+      </div>
+      <div class="mb-3"><label class="form-label" for="nombre">Nombre</label><input id="nombre" class="form-control" formControlName="nombreSeccion" maxlength="50" placeholder="1.° A" />@if (form.controls.nombreSeccion.touched && form.controls.nombreSeccion.invalid) { <div class="form-error">Ingresa el nombre de la sección.</div> }</div>
+      <div class="mb-3"><label class="form-label" for="periodo">Periodo académico (año)</label><input id="periodo" class="form-control" formControlName="periodoAcademico" inputmode="numeric" maxlength="4" placeholder="2026" />@if (form.controls.periodoAcademico.touched && form.controls.periodoAcademico.invalid) { <div class="form-error">Ingresa el año del periodo, de 4 dígitos (por ejemplo 2026).</div> }</div>
+      <div class="mb-3"><label class="form-label" for="cupo">Capacidad máxima</label><input id="cupo" type="number" min="1" class="form-control" formControlName="capacidadMaxima" />@if (form.controls.capacidadMaxima.touched && form.controls.capacidadMaxima.invalid) { <div class="form-error">La capacidad debe ser al menos 1.</div> }</div>
+      @if (editando()) {
+        <div class="form-check"><input id="estado" class="form-check-input" type="checkbox" formControlName="estado" /><label class="form-check-label" for="estado">Sección activa</label></div>
+      }
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline-secondary" (click)="cerrar()">Cancelar</button>
+      <button type="submit" class="btn btn-primary" [disabled]="guardando()">Guardar</button>
+    </div>
+  </form>
+</app-modal-registro>

@@ -1,0 +1,38 @@
+import { Component, inject, signal } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Usuario } from '../../modelos/entidades';
+import { UsuarioService } from './usuario.service';
+import { fechaCorta } from '../../shared/fecha';
+import { mensajeError } from '../../shared/mensaje-error';
+import { RUTAS } from '../../core/rutas';
+
+@Component({
+  selector: 'app-usuario-detalle',
+  imports: [RouterLink],
+  templateUrl: './usuario-detalle.html',
+})
+export class UsuarioDetalle {
+  readonly rutas = RUTAS;
+  private readonly servicio = inject(UsuarioService);
+  private readonly route = inject(ActivatedRoute);
+  readonly fecha = fechaCorta;
+  readonly usuario = signal<Usuario | null>(null);
+  readonly error = signal('');
+
+  constructor() {
+    this.route.paramMap.subscribe((params) => {
+      const id = Number(params.get('id'));
+      if (!id) {
+        this.error.set('El identificador no es válido.');
+        return;
+      }
+      this.servicio.obtener(id).subscribe({
+        next: (usuario) => {
+          this.usuario.set(usuario);
+          this.error.set('');
+        },
+        error: (err: unknown) => this.error.set(mensajeError(err)),
+      });
+    });
+  }
+}

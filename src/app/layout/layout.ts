@@ -2,6 +2,7 @@ import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { etiquetaRol } from '../core/modelos';
+import { RUTAS } from '../core/rutas';
 import { SesionService } from '../core/sesion.service';
 import { MENUS } from './menu';
 
@@ -37,7 +38,7 @@ export class Layout implements OnInit {
 
   cerrarSesion(): void {
     this.sesionService.cerrar();
-    void this.router.navigate(['/login']);
+    void this.router.navigate([RUTAS.login]);
   }
 
   private leerTitulo(): void {
@@ -45,7 +46,7 @@ export class Layout implements OnInit {
     let titulo = 'Inicio';
     while (ruta.firstChild) {
       ruta = ruta.firstChild;
-      const valor = ruta.snapshot.data['titulo'];
+      const valor = ruta.snapshot.title;
       if (typeof valor === 'string') titulo = valor;
     }
     this.titulo.set(titulo);

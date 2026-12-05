@@ -200,3 +200,43 @@ h1 { font-size: 1.65rem; font-weight: 600; color: var(--app-heading); margin: 0;
   .table { min-width: 760px; }
   .ficha { grid-template-columns: 1fr; }
 }
+
+/* Indicador de pasos de los formularios de registro */
+.pasos { display: flex; list-style: none; margin: 0; padding: 16px 26px 0; gap: 8px; }
+.paso { display: flex; align-items: center; gap: 10px; flex: 1; color: var(--app-muted); font-size: 0.85rem; font-weight: 500; }
+.paso + .paso::before { content: ''; flex: 1; height: 2px; background: var(--app-border); margin-right: 2px; order: -1; }
+.paso:not(:first-child) { flex: 1.2; }
+.paso-num { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--app-border); background: white; font-weight: 600; flex: none; }
+.paso.activo { color: var(--app-heading); }
+.paso.activo .paso-num { border-color: var(--app-primary); color: var(--app-primary); background: var(--app-primary-soft); }
+.paso.hecho { color: var(--app-heading); }
+.paso.hecho .paso-num { border-color: var(--app-primary); background: var(--app-primary); color: white; }
+.paso.hecho::before, .paso.activo::before { background: var(--app-primary); }
+.page-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.page-actions .btn { white-space: nowrap; font-size: 0.875rem; padding: 11px 19px; }
+.page-actions .btn i { margin-right: 6px; }
+.curso-botones { display: flex; gap: 8px; margin-top: auto; flex-wrap: wrap; }
+.curso-botones .btn { flex: 1; font-size: 0.85rem; white-space: nowrap; }
+.curso-card.inactiva { opacity: 0.65; }
+.grado-titulo { font-size: 0.95rem; font-weight: 600; color: var(--app-muted); margin: 18px 0 10px; }
+.nota-celda { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.nota-valor { font-weight: 600; padding: 2px 10px; border-radius: 999px; }
+.nota-mini { display: flex; gap: 4px; margin-top: 2px; }
+.btn-link-mini { border: 0; background: transparent; padding: 0 4px; color: var(--app-muted); font-size: 0.95rem; }
+.btn-link-mini:hover { color: var(--app-primary); }
+.btn-link-mini.peligro:hover { color: #c63349; }
+.req { color: #c63349; font-weight: 600; }
+.opcional { color: var(--app-muted); font-weight: 400; font-size: 0.8rem; margin-left: 4px; }
+.nota-chip { display: inline-block; margin: 0 4px 2px 0; padding: 2px 10px; border-radius: 999px; font-weight: 600; font-size: 0.85rem; }
+.peso-th { color: var(--app-primary); font-weight: 600; text-transform: none; letter-spacing: 0; }
+
+/* Lista desplegable con buscador */
+.combo { position: relative; }
+.combo-boton { text-align: left; width: 100%; }
+.combo-placeholder { color: var(--app-muted); }
+.combo-panel { position: absolute; z-index: 1060; left: 0; right: 0; margin-top: 4px; padding: 8px; background: white; border: 1px solid #d6d2dc; border-radius: 8px; box-shadow: 0 8px 24px #3a35412e; }
+.combo-lista { list-style: none; margin: 8px 0 0; padding: 0; max-height: 220px; overflow-y: auto; }
+.combo-opcion { padding: 8px 10px; border-radius: 6px; cursor: pointer; font-size: 0.9rem; }
+.combo-opcion:hover, .combo-opcion.activa { background: var(--app-primary-soft); }
+.combo-opcion.elegida { font-weight: 600; color: var(--app-primary); }
+.combo-vacio { padding: 10px; color: var(--app-muted); font-size: 0.85rem; text-align: center; }

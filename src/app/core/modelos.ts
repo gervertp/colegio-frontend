@@ -1,3 +1,5 @@
+import { RUTAS } from './rutas';
+
 export type Rol = 'ADMIN' | 'DOCENTE' | 'ALUMNO';
 
 export interface LoginResponse {
@@ -15,9 +17,9 @@ export interface Sesion extends LoginResponse {
 }
 
 export function rutaInicio(rol: Rol): string {
-  if (rol === 'ADMIN') return '/admin/inicio';
-  if (rol === 'DOCENTE') return '/docente/inicio';
-  return '/alumno/inicio';
+  if (rol === 'ADMIN') return RUTAS.admin.inicio;
+  if (rol === 'DOCENTE') return RUTAS.docente.inicio;
+  return RUTAS.alumno.inicio;
 }
 
 export function etiquetaRol(rol: Rol): string {

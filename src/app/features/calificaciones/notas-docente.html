@@ -1,0 +1,107 @@
+<section class="pagina">
+  <header class="page-heading">
+    <div>
+      <h1>{{ cursoActual() ? cursoActual()?.nombre : 'Calificaciones' }}</h1>
+      @if (cursoActual(); as curso) { <p class="ayuda">{{ curso.nombreSeccion }} · {{ curso.periodoAcademico }}</p> }
+    </div>
+    @if (cursoActual()) {
+      <div class="page-actions">
+        <a class="btn btn-outline-secondary" [routerLink]="rutas.docente.calificaciones">Volver</a>
+      </div>
+    }
+  </header>
+  @if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+  @if (!cursoActual()) {
+    <div class="curso-grid">
+      @for (curso of cursos(); track curso.idCurso) {
+        <article class="curso-card">
+          <h2>{{ curso.nombre }}</h2>
+          <p class="curso-linea"><i class="bi bi-diagram-3"></i> {{ curso.nombreSeccion }}</p>
+          <p class="curso-linea"><i class="bi bi-calendar3"></i> Periodo {{ curso.periodoAcademico }}</p>
+          <a class="btn btn-primary" [routerLink]="[rutas.docente.calificaciones, curso.idCurso]">Ver calificaciones</a>
+        </article>
+      } @empty { <p class="ayuda">No tienes cursos asignados.</p> }
+    </div>
+  } @else {
+    <app-buscador [valor]="busqueda()" (buscar)="buscar($event)" placeholder="Alumno, código o DNI" ariaLabel="Buscar alumnos" />
+    <section class="panel">
+      <div class="table-responsive">
+        <table class="table table-striped align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Alumno</th>
+              @for (i of columnas; track i) { <th>Calificación {{ i + 1 }} <span class="peso-th">· {{ pesos[i] }}%</span></th> }
+              <th>Promedio final <span class="peso-th">(ponderado)</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @if (cargando()) { <tr><td colspan="5" class="empty-state">Cargando…</td></tr> }
+            @else {
+              @for (fila of filas() | paginar: paginaVisible() : porPagina; track fila.alumno.idAlumno) {
+                <tr>
+                  <td>
+                    <div>{{ fila.alumno.apellido }}, {{ fila.alumno.nombre }}</div>
+                    <div class="ayuda">{{ fila.alumno.codigo }} · DNI {{ fila.alumno.dni }}</div>
+                  </td>
+                  @for (i of columnas; track i) {
+                    @let nota = fila.notas[i];
+                    <td>
+                      @if (nota) {
+                        <div class="nota-celda">
+                          <span class="nota-valor" [appResaltarNota]="nota.calificacion">{{ nota.calificacion | number: '1.2-2' }}</span>
+                          <small class="ayuda">{{ nota.nombreEvaluacion }} · {{ nota.ponderacion }}%</small>
+                          <span class="nota-mini">
+                            <button type="button" class="btn-link-mini" (click)="abrirEdicion(nota)" title="Editar"><i class="bi bi-pencil-square"></i></button>
+                            <button type="button" class="btn-link-mini peligro" (click)="eliminar(nota)" title="Eliminar"><i class="bi bi-trash"></i></button>
+                          </span>
+                        </div>
+                      } @else if (i === fila.notas.length) {
+                        <button type="button" class="btn btn-outline-primary btn-sm" (click)="abrirNuevo(fila.alumno.idAlumno)"><i class="bi bi-plus-lg"></i> Agregar</button>
+                      } @else {
+                        <span class="ayuda">—</span>
+                      }
+                    </td>
+                  }
+                  <td>
+                    @if (fila.promedio !== null) { <span class="fw-semibold" [appResaltarNota]="fila.promedio">{{ fila.promedio | resultadoNota }}</span> }
+                    @else { <span class="ayuda">Pendiente · {{ fila.notas.length }} de 3</span> }
+                  </td>
+                </tr>
+              } @empty { <tr><td colspan="5" class="empty-state">No hay alumnos matriculados en este curso.</td></tr> }
+            }
+          </tbody>
+        </table>
+      </div>
+      <div class="table-footer"><app-paginacion [total]="filas().length" [porPagina]="porPagina" [pagina]="paginaVisible()" (paginaChange)="pagina.set($event)" /></div>
+    </section>
+  }
+</section>
+<app-modal-registro [titulo]="editando() ? 'Editar calificación ' + posicion() : 'Registrar calificación ' + posicion()" [bloqueado]="guardando()" (cierre)="cerrar()">
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <div class="modal-body">
+      @if (errorForm()) { <div class="alert alert-danger">{{ errorForm() }}</div> }
+      <div class="mb-3">
+        <label class="form-label" for="curso">Curso</label>
+        <app-combo-buscable inputId="curso" formControlName="idCurso" [opciones]="opcionesCursos()" placeholder="Selecciona" />
+        @if (form.controls.idCurso.touched && form.controls.idCurso.invalid) { <div class="form-error">Selecciona un curso.</div> }
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="alumno">Alumno</label>
+        <app-combo-buscable inputId="alumno" formControlName="idAlumno" [opciones]="opcionesAlumnos()" placeholder="Selecciona" />
+        @if (form.controls.idAlumno.touched && form.controls.idAlumno.invalid) { <div class="form-error">Selecciona un alumno.</div> }
+        <div class="ayuda">Solo aparecen los alumnos matriculados en la sección de este curso. Máximo tres notas.</div>
+      </div>
+      <div class="mb-3"><label class="form-label" for="evaluacion">Evaluación</label><input id="evaluacion" class="form-control" formControlName="nombreEvaluacion" maxlength="100" />
+        @if (form.controls.nombreEvaluacion.touched && form.controls.nombreEvaluacion.invalid) { <div class="form-error">Ingresa el nombre de la evaluación.</div> }</div>
+      <div class="row">
+        <div class="col-md-6 mb-3"><label class="form-label" for="nota">Calificación (0 a 20)</label><input id="nota" type="number" min="0" max="20" step="0.01" class="form-control" formControlName="calificacion" />
+        @if (form.controls.calificacion.touched && form.controls.calificacion.invalid) { <div class="form-error">La calificación debe estar entre 0 y 20.</div> }</div>
+        <div class="col-md-6 mb-3"><label class="form-label" for="peso">Ponderación (fija)</label><input id="peso" type="text" class="form-control" [value]="(form.controls.ponderacion.value ?? '') + ' %'" disabled /><div class="ayuda">La calificación {{ posicion() }} pesa siempre este porcentaje.</div></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline-secondary" (click)="cerrar()">Cancelar</button>
+      <button type="submit" class="btn btn-primary" [disabled]="guardando()">Guardar</button>
+    </div>
+  </form>
+</app-modal-registro>
